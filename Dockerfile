@@ -60,7 +60,7 @@ EXPOSE 4280 4290
 
 # Health check against the admin API health endpoint
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
-    CMD ["/usr/local/bin/mockd", "health", "--admin-port", "4290"]
+    CMD ["/usr/local/bin/mockd", "health", "--admin-url", "http://localhost:4290"]
 
 # Run as nonroot user (provided by distroless)
 USER nonroot:nonroot

@@ -16,7 +16,7 @@ COPY ${TARGETPLATFORM}/mockd /usr/local/bin/mockd
 EXPOSE 4280 4290
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
-    CMD ["/usr/local/bin/mockd", "health", "--admin-port", "4290"]
+    CMD ["/usr/local/bin/mockd", "health", "--admin-url", "http://localhost:4290"]
 
 USER nonroot:nonroot
 

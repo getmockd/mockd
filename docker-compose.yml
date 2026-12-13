@@ -48,7 +48,7 @@ services:
       TZ: "UTC"
 
     healthcheck:
-      test: ["/usr/local/bin/mockd", "health", "--admin-port", "4290"]
+      test: ["CMD", "/usr/local/bin/mockd", "health", "--admin-url", "http://localhost:4290"]
       interval: 30s
       timeout: 5s
       retries: 3
